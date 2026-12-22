@@ -1,0 +1,4 @@
+import {writeFileSync} from 'node:fs';import {makeRecords,filter} from '../src/logic.js';
+let out='# Timings\n\nMeasured with Node '+process.version+' (data generation and one search).\n\n| Records | Generate (ms) | Search (ms) |\n|---|---|---|\n';
+for(const n of [5000]){let t=performance.now();const r=makeRecords(n,["Cardiology", "Dental", "Orthopedic", "General"],["Confirmed", "Waiting", "Completed"]);const g=performance.now()-t;t=performance.now();filter(r,{q:"appointment"==='product'?'lamp':'priya'});out+=`| ${n} | ${g.toFixed(1)} | ${(performance.now()-t).toFixed(1)} |\n`}
+writeFileSync('BENCHMARK.md',out);

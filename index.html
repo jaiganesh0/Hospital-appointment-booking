@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' ws: https://api.open-meteo.com">
+<title>CareSlot - Hospital Appointment Booking</title><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/src/style.css"></head><body>
+<header><h1>CareSlot - Hospital Appointment Booking</h1><p>Search, filter and manage appointments in real time.</p></header>
+<main><nav role="tablist" aria-label="Sections"><button role="tab" id="t0" aria-controls="p0">Dashboard</button><button role="tab" id="t1" aria-controls="p1">Add appointment</button><button role="tab" id="t2" aria-controls="p2">Weather</button></nav>
+<section id="p0" role="tabpanel" aria-labelledby="t0"><div class="stats" id="stats"></div>
+<div class="bar"><input id="q" type="search" aria-label="Search by name" placeholder="Search name"><select id="cat" aria-label="Category"></select><select id="st" aria-label="Status"></select><label><input type="checkbox" id="bm"> Bookmarked</label></div>
+<p id="info" aria-live="polite"></p><ul id="list" class="grid"></ul><div class="bar"><button id="prev">Previous</button><button id="next">Next</button></div></section>
+<section id="p1" role="tabpanel" aria-labelledby="t1" hidden><form id="f" novalidate><label>Name<input id="nm" maxlength="40" required></label><label>Category<select id="nc"></select></label><button>Save</button><p id="err" role="alert"></p></form></section>
+<section id="p2" role="tabpanel" aria-labelledby="t2" hidden><button id="reload">Refresh</button><ul id="wx" class="grid" aria-live="polite"></ul></section></main>
+<div id="toast" role="status"></div><script type="module" src="/src/main.js"></script></body></html>

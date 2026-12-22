@@ -1,0 +1,16 @@
+{
+ "name": "hospital-appointment-booking",
+ "version": "1.0.0",
+ "private": true,
+ "type": "module",
+ "scripts": {
+  "dev": "vite",
+  "build": "vite build",
+  "start": "vite build && vite preview",
+  "test": "node --test",
+  "bench": "node scripts/bench.js"
+ },
+ "devDependencies": {
+  "vite": "5.4.11"
+ }
+}

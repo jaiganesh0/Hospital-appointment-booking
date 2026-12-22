@@ -1,0 +1,5 @@
+const A=['Arun','Priya','Karthik','Divya','Vijay','Meena','Surya','Anitha'],B=['Kumar','Raj','Devi','Selvi','Mani','Bala','Ravi'];
+export function makeRecords(n,cats,stats){return Array.from({length:n},(_,i)=>({id:i+1,name:`${A[i%8]} ${B[i%7]} ${i+1}`,cat:cats[(i*7)%cats.length],status:stats[(i*5)%stats.length]}))}
+export function filter(rows,{q='',cat='',st='',bm=false}={},marks=new Set()){const s=q.trim().toLowerCase();return rows.filter(r=>(!s||r.name.toLowerCase().includes(s))&&(!cat||r.cat===cat)&&(!st||r.status===st)&&(!bm||marks.has(r.id)))}
+export function validName(v){return /^[\p{L}\p{M} .'-]{2,40}$/u.test(String(v).trim())}
+export function load(store,key,fallback){try{const v=JSON.parse(store.getItem(key));return v&&typeof v===typeof fallback&&Array.isArray(v)===Array.isArray(fallback)?v:fallback}catch{return fallback}}
